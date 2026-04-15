@@ -1,0 +1,86 @@
+#include <iostream>
+using namespace std;
+
+const int TOTAL_ROOMS = 10;
+
+void displayRooms(bool rooms[]) {
+    cout << "\nRoom Status:\n";
+    for (int i = 0; i < TOTAL_ROOMS; i++) {
+        cout << "Room " << i + 1 << ": ";
+        if (rooms[i])
+            cout << "Booked\n";
+        else
+            cout << "Available\n";
+    }
+}
+
+void bookRoom(bool rooms[]) {
+    int roomNumber;
+    cout << "\nEnter room number to book (1-10): ";
+    cin >> roomNumber;
+
+    if (roomNumber < 1 || roomNumber > TOTAL_ROOMS) {
+        cout << "Invalid room number!\n";
+        return;
+    }
+
+    if (rooms[roomNumber - 1]) {
+        cout << "Room already booked!\n";
+    } else {
+        rooms[roomNumber - 1] = true;
+        cout << "Room " << roomNumber << " booked successfully!\n";
+    }
+}
+
+void checkoutRoom(bool rooms[]) {
+    int roomNumber;
+    cout << "\nEnter room number to checkout (1-10): ";
+    cin >> roomNumber;
+
+    if (roomNumber < 1 || roomNumber > TOTAL_ROOMS) {
+        cout << "Invalid room number!\n";
+        return;
+    }
+
+    if (!rooms[roomNumber - 1]) {
+        cout << "Room is already available!\n";
+    } else {
+        rooms[roomNumber - 1] = false;
+        cout << "Room " << roomNumber << " is now available.\n";
+    }
+}
+
+int main() {
+    bool rooms[TOTAL_ROOMS] = {false};
+
+    int choice;
+
+    do {
+        cout << "\n===== Hotel Room Booking System =====\n";
+        cout << "1. View Rooms\n";
+        cout << "2. Book Room\n";
+        cout << "3. Checkout Room\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                displayRooms(rooms);
+                break;
+            case 2:
+                bookRoom(rooms);
+                break;
+            case 3:
+                checkoutRoom(rooms);
+                break;
+            case 4:
+                cout << "Thank you!\n";
+                break;
+            default:
+                cout << "Invalid choice!\n";
+        }
+    } while (choice != 4);
+
+    return 0;
+}
